@@ -1,7 +1,3 @@
-
-
-
-
 import { Link } from "react-router-dom";
 import { ChevronDownIcon, MailIcon, GraduationCapIcon } from "../../icons/index";
 import logo from "../../assets/logos/Nexora.svg";
@@ -29,7 +25,6 @@ export default function Footer() {
     >
       <div className="nx-footer-shell relative isolate mx-auto max-w-[1200px] overflow-hidden rounded-[26px] bg-navy text-white shadow-[0_24px_60px_-35px_#102a56] sm:rounded-[36px]">
         <div className="px-[22px] pt-7 pb-5 sm:px-7 sm:pt-8 sm:pb-[22px] md:px-[52px] md:pt-12 md:pb-6">
-          {/* المقدمة والدعوة لاتخاذ إجراء */}
           <div className="grid grid-cols-1 items-center gap-6 border-b border-white/15 pb-9 md:grid-cols-[minmax(0,1fr)_auto]">
             <div>
               <p className="mb-3 inline-flex items-center gap-2 text-[13px] text-white/80">
@@ -60,7 +55,6 @@ export default function Footer() {
             </Link>
           </div>
 
-          {/* الأعمدة الرئيسية */}
           <div className="grid grid-cols-2 gap-x-4 gap-y-6 py-10 sm:gap-8 md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)_minmax(0,1fr)] md:gap-14">
             <div className="col-span-2 md:col-span-1">
               <Link
@@ -121,7 +115,6 @@ export default function Footer() {
             </nav>
           </div>
 
-          {/* الشريط السفلي */}
           <div className="flex flex-wrap items-center justify-between gap-5 border-t border-white/15 pt-[22px] text-xs text-white/80 md:flex-nowrap">
             <p className="m-0 w-full leading-[1.8] sm:w-auto sm:leading-normal">
               © {year} Nexora. جميع الحقوق محفوظة.

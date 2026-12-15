@@ -3,14 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import Nexora from "../../assets/logos/Nexora.svg";
 import { ArrowLeftIcon, CloseIcon, MenuIcon } from "../../icons/index";
 
-/**
- * Navbar حديث بهوية Nexora:
- * - كبسولة زجاجية عائمة بتصغر شوي عند التمرير
- * - مؤشر أزرق بينزلق تحت الرابط النشط (أو يلي عليه الماوس)
- * - زر "ابدأ التعلّم" بتدرّج ألوان الهوية مع لمعة
- * - قائمة موبايل بتنفتح جوّا نفس الكبسولة مع ظهور متتابع للروابط
- * ألوان الهوية: #0043FE  #102A56  #E6F0FF  #F4F6FA
- */
+
 const NAV_LINKS = [
   { to: "/", label: "الرئيسية", end: true },
   { to: "/courses", label: "الدورات" },
@@ -22,8 +15,11 @@ const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0043FE]";
 
 export default function Navbar() {
+
   const [isOpen, setIsOpen] = useState(false);
+
   const [scrolled, setScrolled] = useState(false);
+
   const [pill, setPill] = useState({ left: 0, width: 0, visible: false });
   const [hovered, setHovered] = useState(null);
   const listRef = useRef(null);
@@ -45,7 +41,7 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, [isOpen]);
 
-  // تحريك المؤشر للرابط النشط أو يلي عليه الماوس
+  // move selector on active link or that the mouse refer it 
   useLayoutEffect(() => {
     const list = listRef.current;
     if (!list) return;
@@ -61,7 +57,11 @@ export default function Navbar() {
     return () => window.removeEventListener("resize", move);
   }, [pathname, hovered]);
 
+
+
   return (
+
+
     <header className="sticky top-4 z-50 px-3 sm:px-6">
       <style>{`
         @keyframes nx-shine{0%{transform:translateX(120%)}60%,100%{transform:translateX(-120%)}}
@@ -78,16 +78,16 @@ export default function Navbar() {
             : "shadow-[0_10px_30px_-15px_rgba(16,42,86,0.2)]"
         }`}
       >
-        {/* خط تدرّج رفيع أعلى الكبسولة */}
+        {/* gradient line   */}
         <span aria-hidden className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-l from-transparent via-[#0043FE]/60 to-transparent" />
 
         <div className={`flex items-center justify-between gap-4 px-3 sm:px-5 transition-all duration-500 ${scrolled ? "py-1.5" : "py-2.5"}`}>
-          {/* الشعار */}
+         {/* logo  */}
           <Link to="/" aria-label="Nexora - الصفحة الرئيسية" className={`shrink-0 rounded-full ${focusRing}`}>
             <img src={Nexora} alt="Nexora" className={`w-auto transition-all duration-500 ${scrolled ? "h-9" : "h-11"}`} />
           </Link>
 
-          {/* روابط سطح المكتب مع المؤشر المنزلق */}
+{/* desktop links  */}
           <ul
             ref={listRef}
             dir="rtl"
@@ -120,7 +120,7 @@ export default function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
-            {/* زر الدعوة */}
+            {/* invite button  */}
             <Link
               to="/courses"
               className={`group relative hidden items-center gap-2 overflow-hidden rounded-full bg-gradient-to-l from-[#0043FE] to-[#102A56] px-5 py-2.5 text-sm font-bold text-white shadow-[0_10px_25px_-10px_rgba(0,67,254,0.8)] transition-transform duration-300 hover:-translate-y-0.5 active:scale-95 sm:inline-flex ${focusRing}`}
@@ -132,7 +132,7 @@ export default function Navbar() {
               </span>
             </Link>
 
-            {/* زر قائمة الموبايل */}
+{/* mobile button   */}
             <button
               type="button"
               onClick={() => setIsOpen((v) => !v)}
@@ -148,7 +148,7 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* قائمة الموبايل */}
+{/* mobile menu  */}
         <div
           id="mobile-menu"
           aria-hidden={!isOpen}
@@ -187,6 +187,8 @@ export default function Navbar() {
             </ul>
           </div>
         </div>
+
+
       </nav>
     </header>
   );
