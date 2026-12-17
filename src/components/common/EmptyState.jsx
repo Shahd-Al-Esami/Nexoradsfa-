@@ -4,8 +4,8 @@ import { SearchIcon } from "../../icons/index";
 
 export default function EmptyState({
   icon,
-  title = "لا توجد نتائج مطابقة",
-  description = "جرّب تغيير كلمات البحث أو إزالة الفلاتر لعرض المزيد من الدورات.",
+  title = "No results found",
+  description = "Try changing your search terms or removing filters to see more courses.",
   actionLabel,
   onAction,
   to,

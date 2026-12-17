@@ -39,7 +39,7 @@ function Shine() {
     />
   );
 }
-// for loading 
+// for loading state
 function Spinner() {
   return (
     <span
@@ -90,7 +90,7 @@ export default function Button({
     </>
   );
 
-// internel link 
+// internal link
   if (to) {
     return (
       <Link to={to} className={classes} {...rest}>
@@ -99,7 +99,7 @@ export default function Button({
     );
   }
 
-// external link 
+// external link
   if (href) {
     return (
       <a

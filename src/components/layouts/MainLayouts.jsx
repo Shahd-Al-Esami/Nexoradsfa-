@@ -1,13 +1,15 @@
 import Navbar from './Navbar'
 import Footer from './Footer'
-
-const MainLayouts = ({children}) => {
+import { Outlet } from "react-router-dom";
+const MainLayouts = () => {
   return <>
-    <Navbar/>
+   <div>
+    <Navbar />
     <main>
-        {children}
+      <Outlet /> {/* the router renders Home, About, etc. here */}
     </main>
-    <Footer/>
+    <Footer />
+  </div>
   </>
   
 }

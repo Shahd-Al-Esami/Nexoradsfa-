@@ -1,11 +1,9 @@
 /**
- * الأيقونات من مكتبة lucide-react (npm install lucide-react)
- * نعيد تسميتها بنفس الأسماء السابقة، فباقي المشروع ما بيتغيّر:
- *   import { SearchIcon, StarIcon } from "../components/icons";
+ * Icons from lucide-react (npm install lucide-react).
+ * Re-exported under the same names used throughout the project:
+ *   import { SearchIcon, StarIcon } from "../icons";
  *   <SearchIcon size={20} className="text-primary" />
  *   <StarIcon filled className="text-star" />
- *
- * (النسخة اليدوية القديمة محفوظة بملف custom-icons.jsx)
  */
 import {
   Search,
@@ -32,19 +30,20 @@ import {
   Award,
   Layers,
   Mail,
+  Target,Eye
 } from "lucide-react";
 
-/* ---------- واجهة وتنقل ---------- */
+/* ---------- Interface & navigation ---------- */
 export const SearchIcon = Search;
 export const MenuIcon = Menu;
 export const CloseIcon = X;
 export const FilterIcon = Filter;
 export const ChevronDownIcon = ChevronDown;
-/* في صفحة RTL: ArrowRight = "رجوع" ، ArrowLeft = "التالي" */
+/* in RTL pages: ArrowRight = "back", ArrowLeft = "forward" */
 export const ArrowRightIcon = ArrowRight;
 export const ArrowLeftIcon = ArrowLeft;
 
-/* ---------- الدورات والتقييم ---------- */
+/* ---------- Courses & ratings ---------- */
 export const StarIcon = ({ filled = false, ...props }) => (
   <Star {...props} fill={filled ? "currentColor" : "none"} />
 );
@@ -58,15 +57,24 @@ export const PlayCircleIcon = CirclePlay;
 export const CheckIcon = Check;
 export const CheckCircleIcon = CircleCheck;
 
-/* ---------- التصنيفات ---------- */
+/* ---------- Categories ---------- */
 export const CodeIcon = Code;
 export const PaletteIcon = Palette;
 export const MegaphoneIcon = Megaphone;
 
-/* ---------- مميزات المنصة ---------- */
+/* ---------- Platform features ---------- */
 export const GraduationCapIcon = GraduationCap;
 export const AwardIcon = Award;
 export const LayersIcon = Layers;
 
-/* ---------- تواصل (Footer) ---------- */
+/* ---------- Contact (Footer) ---------- */
 export const MailIcon = Mail;
+
+
+
+
+/* ---------- Vision & Mission ---------- */
+
+export const TargetIcon = Target;
+
+export const EyeIcon = Eye;
