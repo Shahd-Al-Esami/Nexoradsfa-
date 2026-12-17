@@ -10,6 +10,7 @@ const MainLayouts = () => {
     </main>
     <Footer />
   </div>
+  
   </>
   
 }

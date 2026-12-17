@@ -6,24 +6,49 @@ import NexoraLogo from "../assets/logos/Nexora.svg";
  * Shown once on first app load, then fades out smoothly.
  * Phases:
  *   0 → visible : fully visible
- *   1 → fading  : fade-out begins (0.6 s)
- *   2 → gone    : element removed from DOM
+ *   1 → fading  : fade-out begins (0.65 s)
+ *   2 → gone    : element removed from DOM & hero entry triggered
  */
 export default function SplashScreen({ onDone }) {
   const [phase, setPhase] = useState(0); // 0 = in, 1 = fading, 2 = gone
 
   useEffect(() => {
+    const html = document.documentElement;
+    const body = document.body;
+
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+
+    // تثبيت الصفحة في الأعلى وقفل السكرول طوال فترة السبلاش
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+
+    window.__NEXORA_SPLASH_DONE__ = false;
+
     // start fade-out after 2.4 s
     const fadeTimer = setTimeout(() => setPhase(1), 2400);
-    // remove from DOM after fade ends, then call onDone
+
+    // remove from DOM after fade ends, unlock scroll, notify listeners, then call onDone
     const doneTimer = setTimeout(() => {
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
+
       setPhase(2);
-      onDone?.();
+      window.__NEXORA_SPLASH_DONE__ = true;
+
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        window.dispatchEvent(new CustomEvent("nexora:splash-done"));
+        onDone?.();
+      });
     }, 3100);
 
     return () => {
       clearTimeout(fadeTimer);
       clearTimeout(doneTimer);
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
     };
   }, [onDone]);
 
@@ -105,6 +130,7 @@ const STYLES = `
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  touch-action: none;
   font-family: "Tajawal", sans-serif;
 }
 
