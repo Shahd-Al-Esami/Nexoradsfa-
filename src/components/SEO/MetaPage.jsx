@@ -22,7 +22,7 @@ function upsertCanonical(href) {
   link.setAttribute("href", href);
 }
 
-export default function PageMeta({
+export default function MetaPage({
   title,
   description,
   canonical,
