@@ -20,11 +20,14 @@ export default function Home() {
 
   return (
     <>
-    <MetaPage
-        title="Nexora | منصة التعلم الرقمي"
-        description="اكتشف مسارات ودورات Nexora التعليمية بأسلوب عملي ومنظم."
-        canonical="https://nexora.example/"
-      />
+ <MetaPage
+  title="Nexora | Learn Beyond Limits"
+  description="Expert-led courses in programming, design, and marketing, with flexible learning, real projects, and certificates that count."
+  canonical="https://nexora.example/"
+  lang="en"
+  dir="ltr"
+  locale="en_US"
+/>
       <HeroSection />
       <MarqueeStrip />
       <FeaturedCourses />

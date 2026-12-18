@@ -26,8 +26,8 @@ export default function PageMeta({
   title,
   description,
   canonical,
-  locale = "ar_SY",
-  lang = "ar",
+  locale = "en_US",
+  lang = "en",
   dir = "ltr",
 }) {
   useEffect(() => {
@@ -39,8 +39,9 @@ export default function PageMeta({
     upsertMeta("property", "og:title", title);
     upsertMeta("property", "og:description", description);
     upsertMeta("property", "og:locale", locale);
-    upsertCanonical(canonical);
     
+    (canonical);
+
   }, [title, description, canonical, locale, lang, dir]);
 
   return null;
