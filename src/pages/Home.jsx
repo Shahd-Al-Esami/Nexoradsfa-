@@ -23,7 +23,7 @@ export default function Home() {
  <MetaPage
   title="Nexora | Learn Beyond Limits"
   description="Expert-led courses in programming, design, and marketing, with flexible learning, real projects, and certificates that count."
-  canonical="https://nexora.example/"
+  canonical="https://nexora-52j.pages.dev/"
   lang="en"
   dir="ltr"
   locale="en_US"

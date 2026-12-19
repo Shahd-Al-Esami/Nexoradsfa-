@@ -76,7 +76,7 @@ export default function CourseDetails() {
       <MetaPage
         title={`${course.title} | Nexora`}
         description={course.shortDescription || course.description}
-        canonical={`https://nexora.example/courses/${course.id}`}
+        canonical={`https://nexora-52j.pages.dev/courses/${course.id}`}
         lang="en"
         dir="ltr"
         locale="en_US"

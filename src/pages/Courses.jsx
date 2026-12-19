@@ -38,7 +38,7 @@ export default function Courses() {
       <MetaPage
         title="Courses | Nexora"
         description="Explore programming, design, and marketing courses with instant search, category filters, and rating or price sorting."
-        canonical="https://nexora.example/courses"
+        canonical="https://nexora-52j.pages.dev/courses"
         lang="en"
         dir="ltr"
         locale="en_US" 

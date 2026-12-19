@@ -5,6 +5,7 @@ import VisionMission from "../components/sections/about/VisionMission";
 import OurValues from "../components/sections/about/OurValues";
 import WhyNexora from "../components/sections/about/WhyNexora";
 import FinalCta from "../components/sections/about/FinalCta";
+import MetaPage from "../components/SEO/MetaPage";
 
 export default function About() {
   useEffect(() => {
@@ -12,7 +13,16 @@ export default function About() {
   }, []);
 
   return (
+    
     <div className="font-sans text-[#102A56]">
+      <MetaPage
+      title="About Us | Nexora"
+  description="Learn about Nexora's mission, values, and industry mentors helping learners build job-ready skills."
+        canonical={`https://nexora-52j.pages.dev/about`}
+        lang="en"
+        dir="ltr"
+        locale="en_US"
+      />
       <AboutHero />
       <WhoWeAre />
       <VisionMission />
