@@ -36,7 +36,7 @@
    ============================================================ */
 @layer base {
   html {
-    /* scroll-behavior: smooth; */
+    scroll-behavior: smooth;
   }
 
   img {
@@ -78,26 +78,7 @@
   }
 
   /* ---------- Buttons ---------- */
-  .btn {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-btn px-6 py-3 font-bold transition duration-200 select-none;
-    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
-    @apply active:scale-95 disabled:cursor-not-allowed disabled:opacity-50;
-  }
-  .btn-primary {
-    @apply bg-primary text-white hover:bg-primary-dark hover:shadow-card-hover;
-  }
-  .btn-outline {
-    @apply border-2 border-primary bg-transparent text-primary hover:bg-primary hover:text-white;
-  }
-  .btn-light {
-    @apply bg-white text-primary hover:bg-sky;
-  }
-  .btn-ghost {
-    @apply text-navy hover:bg-sky;
-  }
-  .btn-sm { @apply px-4 py-2 text-sm; }
-  .btn-lg { @apply px-8 py-4 text-lg; }
-
+ 
   /* ---------- Card ---------- */
   .card {
     @apply overflow-hidden rounded-card border border-line bg-white shadow-card transition duration-300;
@@ -214,5 +195,39 @@
       transform: none !important;
       transition: none !important;
     }
+  }
+}
+
+
+/* خلفية السما الليلية للبطاقة عند الـ hover */
+.card-night-sky {
+  background-image:
+    radial-gradient(circle at 80% 15%, rgba(242, 208, 132, 0.22), transparent 45%),
+    radial-gradient(circle at 15% 90%, rgba(37, 99, 235, 0.45), transparent 55%),
+    linear-gradient(160deg, #070d1f, #102a56);
+}
+
+/* النجوم المتلألئة */
+@keyframes card-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+    box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.7);
+  }
+}
+
+.card-star {
+  animation: card-star-twinkle 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-star {
+    animation: none;
+    opacity: 0.8;
   }
 }

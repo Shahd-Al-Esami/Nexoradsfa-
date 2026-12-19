@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import Nexora from "../../assets/logos/Nexora.svg";
 import { ArrowRightIcon, CloseIcon, MenuIcon } from "../../icons/index";
-import TopPromoBar from "./TopPromoBar";
+import Button from "../common/Button";
 
 const NAV_LINKS = [
   { to: "/", label: "Home", end: true },
@@ -71,7 +71,7 @@ export default function Navbar() {
   useEffect(() => setIsOpen(false), [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 500);
+    const onScroll = () => setScrolled(window.scrollY > 900);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -116,7 +116,7 @@ export default function Navbar() {
   }, [pathname, hovered]);
 
   return (
-    <header className="sticky top-0 z-50 w-full">
+    <header className="sticky top-0 z-50 w-full ">
       <style>{`
         @keyframes nx-shine {
           0% { transform: translateX(-130%) skewX(-18deg); }
@@ -129,7 +129,7 @@ export default function Navbar() {
       `}</style>
 
       {/* الشريط التسويقي المستقل مثبت أعلى الناف بار */}
-      <TopPromoBar />
+      {/* <TopPromoBar /> */}
 
       {/* حاوية الناف بار: كامل العرض حتى 500px ثم يصبح مدوّراً بعد تجاوز 500px */}
       <div
@@ -168,7 +168,7 @@ export default function Navbar() {
             >
               <div
                 aria-hidden
-                className="pointer-events-none absolute top-0 left-0 flex flex-col items-center transition-all duration-300 ease-out"
+                className="pointer-events-none p-2 absolute top-0 left-0 flex flex-col items-center transition-all duration-300 ease-out"
                 style={{
                   transform: `translate3d(${cap.left + CAP_OFFSET_X}px, ${CAP_OFFSET_Y}px, 0)`,
                   width: `${cap.width}px`,
@@ -274,14 +274,17 @@ export default function Navbar() {
                   className="pt-1"
                   style={isOpen ? { animation: `nx-in .4s ${NAV_LINKS.length * 60}ms both` } : undefined}
                 >
-                  <Link
-                    to="/courses"
-                    tabIndex={isOpen ? 0 : -1}
-                    className={`flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#0043FE] to-[#102A56] py-3.5 font-bold text-white shadow-[0_10px_24px_-10px_rgba(0,67,254,0.8)] ${focusRing}`}
-                  >
-                    <span>Start Learning</span>
-                    <ArrowRightIcon size={18} className="rtl:-scale-x-100" />
-                  </Link>
+               <Button
+  to="/courses"
+  variant="primary"
+  size="md"
+  fullWidth
+  tabIndex={isOpen ? 0 : -1}
+  className={`rounded-2xl py-3.5 ${focusRing}`}
+  icon={<ArrowRightIcon size={18} className="rtl:-scale-x-100" />}
+>
+  Start Learning
+</Button>
                 </li>
               </ul>
             </div>

@@ -47,7 +47,7 @@ function OrbitBadge({ children, label, className = "", wide = false }) {
 }
 
 /** رمز كومبيوتر برمجي يعرض <Hello world /> */
-function CodeOrbitIcon() {
+function CodeOrbitIcon({text}) {
   return (
     <div className="flex items-center gap-1.5" dir="ltr">
       <span className="grid size-5 place-items-center rounded-md border border-sky-300/40 bg-sky-400/15 text-sky-300 sm:size-6">
@@ -66,7 +66,7 @@ function CodeOrbitIcon() {
         </svg>
       </span>
       <span className="font-mono text-[10px] font-bold tracking-tight text-sky-200 sm:text-xs">
-        &lt;Hello world /&gt;
+        &lt;{text}&gt;
       </span>
     </div>
   );
@@ -165,12 +165,21 @@ function FutureSpaceInterior() {
           </div>
         </div>
 
+<div
+          data-counter-spin-gold
+          className="absolute right-6 top-14 sm:right-12 sm:top-20"
+        >
+          <OrbitBadge text="console.log('Ship it!')" label="Programming" wide>
+            <CodeOrbitIcon text="console.log('Ship it!')"/>
+          </OrbitBadge>
+        </div>
+
         <div
           data-counter-spin-gold
           className="absolute bottom-14 left-6 sm:bottom-20 sm:left-12"
         >
           <OrbitBadge label="Programming" wide>
-            <CodeOrbitIcon />
+            <CodeOrbitIcon  text="Hello World /"/>
           </OrbitBadge>
         </div>
 
@@ -191,6 +200,8 @@ function FutureSpaceInterior() {
             <MarketingOrbitIcon />
           </OrbitBadge>
         </div>
+
+        
       </div>
 
       {/* مدار أوسط يدور بالعكس ويحمل الكوكب الأزرق */}
@@ -484,40 +495,9 @@ export default function HeroSection() {
             <Button to="/courses" size="lg" icon={<ArrowRightIcon size={16} />}>
               Explore Courses
             </Button>
-            <Button
-              to="/about"
-              size="lg"
-              variant="outline"
-              className="!border-white/25 !text-white hover:!bg-white/10"
-            >
-              About Nexora
-            </Button>
+        
           </div>
 
-          <div data-hero-reveal className="mt-9 flex items-center gap-4">
-            <div className="flex -space-x-2.5">
-              {AVATARS.map((initials, i) => (
-                <span
-                  key={initials}
-                  className={`grid size-10 place-items-center rounded-full border-2 border-[#060a14] text-xs font-bold text-white ${
-                    i % 2 ? "bg-gradient-to-br from-navy to-primary" : "bg-gradient-to-br from-primary to-primary-light"
-                  }`}
-                >
-                  {initials}
-                </span>
-              ))}
-            </div>
-            <div className="text-start">
-              <div className="flex items-center gap-0.5 text-star">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <StarIcon key={i} filled size={15} />
-                ))}
-              </div>
-              <p className="text-xs text-slate-300 sm:text-sm">
-                Trusted by <strong className="text-white">10,000+</strong> learners
-              </p>
-            </div>
-          </div>
         </div>
       </div>
     </section>

@@ -15,10 +15,10 @@ export default function FeaturedCourses() {
 
   return (
     <section ref={root} id="featured" className="section">
-      <div className="container-page">
+      <div className="container-page mt-3">
         <div data-reveal>
           <SectionTitle
-            eyebrow="Featured Courses"
+            // eyebrow="Featured Courses"
             title="Start with our most popular courses"
             highlight="most popular"
             subtitle="Hand-picked courses loved by thousands of learners, taught by industry experts."

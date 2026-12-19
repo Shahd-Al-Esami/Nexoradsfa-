@@ -1,5 +1,5 @@
 // src/utils/filterCourses.js
-export function getVisibleCourses(courses, { searchQuery, selectedCategory, sortBy }) {
+export function filterCourses(courses, { searchQuery = "", selectedCategory = "All", sortBy = "default" }) {
   const query = searchQuery.trim().toLowerCase();
 
   const filtered = courses.filter((course) => {
@@ -13,7 +13,7 @@ export function getVisibleCourses(courses, { searchQuery, selectedCategory, sort
 
     const matchesQuery =
       !query ||
-      course.title.toLowerCase().includes(query) ||
+      course.title?.toLowerCase().includes(query) ||
       instructorName.toLowerCase().includes(query);
 
     return matchesCategory && matchesQuery;

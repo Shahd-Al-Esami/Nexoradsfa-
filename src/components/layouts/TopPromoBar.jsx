@@ -6,7 +6,7 @@ const PROMO_ITEMS = [
 ];
 
 function PromoIcon({ type }) {
-  const cls = "size-3.5 shrink-0 text-[#f2d084]";
+  const cls = "size-3.5 shrink-0 text-primary sm:size-4";
   switch (type) {
     case "cert":
       return (
@@ -73,26 +73,30 @@ function PromoIcon({ type }) {
   }
 }
 
-/** شريط تسويقي علوي بتدرج ذهبي وكحلي ثابت فوق الناف بار */
+/** شريط تسويقي علوي أبيض بنصوص زرقاء متجاوب فوق الناف بار */
 export default function TopPromoBar() {
   return (
     <div
       role="region"
       aria-label="Platform highlights"
-      className="w-full bg-gradient-to-r from-[#102A56] via-primary to-[#102A56] text-white shadow-[0_6px_24px_-8px_rgba(16,42,86,0.55)]"
+      className="w-full border-line bg-white text-primary shadow-[0_4px_18px_-10px_rgba(16,42,86,0.18)]"
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-center overflow-x-auto px-3 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <div className="flex w-max items-center justify-center gap-2 sm:gap-4">
+      <div className="mx-auto max-w-7xl px-3 py-2 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-start gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:justify-center md:gap-x-4 md:gap-y-1.5 md:overflow-visible">
           {PROMO_ITEMS.map((item, idx) => (
-            <div key={item.id} className="flex shrink-0 items-center gap-2 sm:gap-4">
-              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#070d1f]/45 px-3 py-1 text-xs font-bold tracking-wide text-slate-100 transition-colors duration-200 hover:bg-[#070d1f]/65 sm:text-[13px]">
+            <div
+              key={item.id}
+              className="flex shrink-0 items-center gap-2 md:gap-4"
+            >
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-primary/15 bg-sky/70 px-3 py-1 text-[11px] font-bold tracking-wide text-primary transition-colors duration-200 hover:border-primary/35 hover:bg-sky sm:text-xs md:text-[13px]">
                 <PromoIcon type={item.icon} />
                 <span>{item.label}</span>
               </span>
+
               {idx < PROMO_ITEMS.length - 1 && (
                 <span
                   aria-hidden="true"
-                  className="size-1.5 shrink-0 rotate-45 bg-[#f2d084]"
+                  className="hidden size-1.5 shrink-0 rotate-45 bg-primary/40 lg:inline-block"
                 />
               )}
             </div>

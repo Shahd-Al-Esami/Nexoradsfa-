@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { COURSES, COURSE_CATEGORIES } from "../data/courses";
-import { getVisibleCourses } from "../components/sections/courses/filterCourses";
+import { filterCourses } from "../components/sections/courses/filterCourses";
 import MetaPage from "../components/SEO/MetaPage";
 import CoursesToolbar from "../components/sections/courses/CoursesToolbar";
 import CoursesGrid from "../components/sections/courses/CoursesGrid";
@@ -13,13 +13,13 @@ export default function Courses() {
 
   // Side effect فقط: رفع الصفحة للأعلى عند الدخول
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
   // حساب القائمة المشتقة فقط عند تغيّر المدخلات
   const visibleCourses = useMemo(
     () =>
-      getVisibleCourses(COURSES, {
+      filterCourses(COURSES, {
         searchQuery,
         selectedCategory,
         sortBy,
@@ -41,7 +41,7 @@ export default function Courses() {
         canonical="https://nexora.example/courses"
         lang="en"
         dir="ltr"
-        locale="en_US"
+        locale="en_US" 
       />
 
       {/* Hero Header */}
