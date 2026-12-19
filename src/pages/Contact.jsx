@@ -12,7 +12,7 @@ export default function Contact() {
   return (
     
     <>
-      <MetaPageaPage
+      <MetaPage
          title="Contact | Nexora"
   description="Get in touch with the Nexora team for course inquiries, partnerships, or student support."
             canonical={`https://nexora-52j.pages.dev/contact`}
