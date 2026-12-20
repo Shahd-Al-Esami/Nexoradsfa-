@@ -107,14 +107,7 @@ export default function NotFound() {
           >
             Back to Home
           </Button>
-          <Button
-            variant="outline"
-            size="lg"
-            onClick={goBack}
-            className="w-full sm:w-auto"
-          >
-            Go Back
-          </Button>
+        
         </div>
       </div>
     </section>
