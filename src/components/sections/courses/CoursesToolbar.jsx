@@ -54,7 +54,7 @@ function FilterDropdown({ id, value, onChange, options, ariaLabel }) {
     <div
       ref={wrapRef}
       className={`group relative w-full min-w-0 rounded-2xl transition ${
-        open ? "ring-4 ring-[#0043FE]/15" : ""
+        open ? "z-30 ring-4 ring-[#0043FE]/15" : "z-10"
       } focus-within:ring-4 focus-within:ring-[#0043FE]/15`}
     >
       <button
@@ -86,7 +86,7 @@ function FilterDropdown({ id, value, onChange, options, ariaLabel }) {
         <ul
           role="listbox"
           aria-labelledby={id}
-          className="absolute inset-x-0 top-[calc(100%+6px)] z-40 max-h-60 overflow-y-auto rounded-2xl border border-[#102A56]/12 bg-white p-1.5 shadow-[0_18px_40px_-16px_rgba(16,42,86,0.35)]"
+          className="absolute inset-x-0 top-[calc(100%+6px)] z-50 max-h-60 overflow-y-auto rounded-2xl border border-[#102A56]/12 bg-white p-1.5 shadow-[0_18px_40px_-16px_rgba(16,42,86,0.35)]"
         >
           {options.map((opt) => {
             const active = opt.id === value;
@@ -134,7 +134,30 @@ export default function CoursesToolbar({
   onReset,
 }) {
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [filtersOverflowVisible, setFiltersOverflowVisible] = useState(false);
   const searchInputRef = useRef(null);
+
+  useEffect(() => {
+    if (!filtersOpen) {
+      setFiltersOverflowVisible(false);
+      return;
+    }
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReduced) {
+      setFiltersOverflowVisible(true);
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      setFiltersOverflowVisible(true);
+    }, 300);
+
+    return () => window.clearTimeout(timer);
+  }, [filtersOpen]);
 
   const hasActiveFilters =
     searchQuery.trim() !== "" ||
@@ -209,16 +232,20 @@ export default function CoursesToolbar({
           </button>
         </div>
 
-        {/* المستوى والترتيب: مضغوط ومطوي تحت sm حتى الضغط */}
+        {/* المستوى والترتيب: فتح وطي ناعم تحت sm مع السماح للقوائم بالظهور بعد انتهاء الحركة */}
         <div
           id="courses-collapsible-filters"
           className={`grid w-full min-w-0 transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none sm:block lg:col-span-6 ${
             filtersOpen
               ? "grid-rows-[1fr] opacity-100"
-              : "grid-rows-[0fr] opacity-0 sm:opacity-100"
+              : "pointer-events-none grid-rows-[0fr] opacity-0 sm:pointer-events-auto sm:opacity-100"
           }`}
         >
-          <div className="grid w-full min-w-0 grid-cols-1 gap-2.5 overflow-hidden sm:grid-cols-2 sm:gap-4 sm:overflow-visible">
+          <div
+            className={`grid w-full min-w-0 grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-4 sm:overflow-visible ${
+              filtersOverflowVisible ? "overflow-visible" : "overflow-hidden"
+            }`}
+          >
             <FilterDropdown
               id="courses-level"
               ariaLabel="Filter by level"
@@ -243,10 +270,14 @@ export default function CoursesToolbar({
         className={`grid w-full min-w-0 transition-[grid-template-rows,opacity,margin-top] duration-300 ease-out motion-reduce:transition-none sm:mt-4 sm:block sm:opacity-100 ${
           filtersOpen
             ? "mt-2.5 grid-rows-[1fr] opacity-100"
-            : "mt-0 grid-rows-[0fr] opacity-0"
+            : "pointer-events-none mt-0 grid-rows-[0fr] opacity-0 sm:pointer-events-auto"
         }`}
       >
-        <div className="flex w-full min-w-0 flex-col gap-3 overflow-hidden border-t border-slate-100 pt-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:overflow-visible sm:pt-4">
+        <div
+          className={`flex w-full min-w-0 flex-col gap-3 border-t border-slate-100 pt-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:overflow-visible sm:pt-4 ${
+            filtersOverflowVisible ? "overflow-visible" : "overflow-hidden"
+          }`}
+        >
           <div
             role="group"
             aria-label="Filter by category"
