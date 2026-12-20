@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { LogIn, Search, Sparkles, X } from "lucide-react";
 import Nexora from "../../assets/logos/Nexora.svg";
 import { ArrowRightIcon, CloseIcon, MenuIcon } from "../../icons/index";
 import Button from "../common/Button";
@@ -11,8 +12,22 @@ const NAV_LINKS = [
   { to: "/contact", label: "Contact" },
 ];
 
+const TRENDING_SEARCHES = [
+  "React",
+  "UI/UX",
+  "TypeScript",
+  "SEO",
+  "Docker",
+  "Figma",
+];
+
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0043FE]";
+
+const LOGIN_BTN_CLASSES =
+  "border-[#102A56]/15 bg-white text-[#102A56] shadow-none " +
+  "hover:-translate-y-0.5 hover:border-[#f2d084] hover:bg-[#060d1f] hover:text-white " +
+  "focus-visible:outline-[#0043FE]";
 
 /** طاقية التخرج المأخوذة مباشرة من لوغو Nexora */
 function NexoraCap({ className = "" }) {
@@ -57,18 +72,26 @@ function NexoraCap({ className = "" }) {
   );
 }
 
-export default function Navbar() {
+export default function Navbar({ onLoginClick, onSearchSubmit }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const [cap, setCap] = useState({ left: 0, width: 0, visible: false });
   const [hovered, setHovered] = useState(null);
+
   const listRef = useRef(null);
+  const searchInputRef = useRef(null);
   const { pathname } = useLocation();
+  const navigate = useNavigate();
 
   const CAP_OFFSET_Y = -16;
   const CAP_OFFSET_X = 0;
 
-  useEffect(() => setIsOpen(false), [pathname]);
+  useEffect(() => {
+    setIsOpen(false);
+    setSearchOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 900);
@@ -78,11 +101,22 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (!isOpen) return;
-    const onKey = (e) => e.key === "Escape" && setIsOpen(false);
+    if (!isOpen && !searchOpen) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+        setSearchOpen(false);
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [isOpen]);
+  }, [isOpen, searchOpen]);
+
+  useEffect(() => {
+    if (searchOpen) {
+      requestAnimationFrame(() => searchInputRef.current?.focus());
+    }
+  }, [searchOpen]);
 
   useLayoutEffect(() => {
     const list = listRef.current;
@@ -115,23 +149,41 @@ export default function Navbar() {
     };
   }, [pathname, hovered]);
 
+  const runSearch = (rawQuery) => {
+    const trimmed = rawQuery.trim();
+    setSearchOpen(false);
+    setIsOpen(false);
+
+    if (typeof onSearchSubmit === "function") {
+      onSearchSubmit(trimmed);
+      return;
+    }
+
+    const target = trimmed
+      ? `/courses?q=${encodeURIComponent(trimmed)}`
+      : "/courses";
+    navigate(target);
+  };
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    runSearch(searchQuery);
+  };
+
+  const handleTrendingClick = (term) => {
+    setSearchQuery(term);
+    runSearch(term);
+  };
+
   return (
-    <header className="sticky top-0 z-50 w-full ">
+    <header className="sticky top-0 z-50 w-full">
       <style>{`
-        @keyframes nx-shine {
-          0% { transform: translateX(-130%) skewX(-18deg); }
-          55%, 100% { transform: translateX(230%) skewX(-18deg); }
-        }
         @keyframes nx-in {
           from { opacity: 0; transform: translateY(-6px); }
           to { opacity: 1; transform: none; }
         }
       `}</style>
 
-      {/* الشريط التسويقي المستقل مثبت أعلى الناف بار */}
-      {/* <TopPromoBar /> */}
-
-      {/* حاوية الناف بار: كامل العرض حتى 500px ثم يصبح مدوّراً بعد تجاوز 500px */}
       <div
         className={`transition-[padding] duration-500 ${
           scrolled ? "px-3 pt-3 sm:px-6" : "px-0 pt-0"
@@ -139,17 +191,17 @@ export default function Navbar() {
       >
         <nav
           aria-label="Main navigation"
-          className={`relative mx-auto overflow-visible bg-white/80 backdrop-blur-2xl transition-[max-width,border-radius,box-shadow] duration-500 ${
+          className={`relative mx-auto overflow-visible bg-white/85 backdrop-blur-2xl transition-[max-width,border-radius,box-shadow] duration-500 ${
             scrolled
-              ? isOpen
+              ? isOpen || searchOpen
                 ? "max-w-5xl rounded-[2rem] shadow-[0_18px_45px_-18px_rgba(16,42,86,0.4)]"
                 : "max-w-5xl rounded-full shadow-[0_18px_45px_-18px_rgba(16,42,86,0.4)]"
-              : isOpen
+              : isOpen || searchOpen
                 ? "w-full max-w-none rounded-b-[2rem] shadow-[0_12px_34px_-15px_rgba(16,42,86,0.25)]"
                 : "w-full max-w-none rounded-none shadow-[0_12px_34px_-15px_rgba(16,42,86,0.25)]"
           }`}
         >
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-8">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-8">
             {/* Logo */}
             <Link
               to="/"
@@ -164,11 +216,11 @@ export default function Navbar() {
               ref={listRef}
               dir="ltr"
               onMouseLeave={() => setHovered(null)}
-              className="relative hidden items-center rounded-full bg-[#F4F6FA]/90 px-1.5 py-1 md:flex"
+              className="relative hidden items-center rounded-full bg-[#F4F6FA]/90 px-1.5 py-1 lg:flex"
             >
               <div
                 aria-hidden
-                className="pointer-events-none p-2 absolute top-0 left-0 flex flex-col items-center transition-all duration-300 ease-out"
+                className="pointer-events-none absolute top-0 left-0 flex flex-col items-center p-2 transition-all duration-300 ease-out"
                 style={{
                   transform: `translate3d(${cap.left + CAP_OFFSET_X}px, ${CAP_OFFSET_Y}px, 0)`,
                   width: `${cap.width}px`,
@@ -202,29 +254,60 @@ export default function Navbar() {
             </ul>
 
             <div className="flex items-center gap-2">
-              {/* CTA button */}
-              <Link
-                to="/courses"
-                className={`group relative hidden items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#0043FE] to-[#102A56] px-5 py-2.5 text-sm font-bold text-white shadow-[0_10px_25px_-10px_rgba(0,67,254,0.85)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-10px_rgba(0,67,254,0.95)] active:scale-95 sm:inline-flex ${focusRing}`}
-              >
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent [animation:nx-shine_3.8s_ease-in-out_infinite]"
-                />
-                <span className="relative">Start Learning</span>
-                <span className="relative grid size-6 place-items-center rounded-full bg-white/20 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
-                  <ArrowRightIcon size={16} className="rtl:-scale-x-100" />
-                </span>
-              </Link>
-
-              {/* Mobile menu button */}
+              {/* Search toggle button */}
               <button
                 type="button"
-                onClick={() => setIsOpen((v) => !v)}
+                onClick={() => {
+                  setSearchOpen((prev) => !prev);
+                  setIsOpen(false);
+                }}
+                aria-expanded={searchOpen}
+                aria-controls="navbar-search-panel"
+                aria-label={searchOpen ? "Close course search" : "Search courses"}
+                className={`grid size-10 cursor-pointer place-items-center rounded-full border transition duration-300 active:scale-95 ${focusRing} ${
+                  searchOpen
+                    ? "border-[#0043FE] bg-[#0043FE] text-white shadow-[0_8px_18px_-6px_rgba(0,67,254,0.75)]"
+                    : "border-[#102A56]/10 bg-[#F4F6FA] text-[#102A56] hover:border-[#0043FE]/40 hover:bg-[#E6F0FF]"
+                }`}
+              >
+                {searchOpen ? <X size={17} /> : <Search size={17} />}
+              </button>
+
+              {/* Log In & Start Learning outside menu only from sm (640px) up */}
+              <div className="hidden items-center gap-2 sm:flex">
+                <Button
+                  {...(typeof onLoginClick === "function"
+                    ? { onClick: onLoginClick }
+                    : { to: "/login" })}
+                  variant="outline"
+                  size="sm"
+                  icon={<LogIn size={15} aria-hidden="true" />}
+                  className={LOGIN_BTN_CLASSES}
+                >
+                  Log In
+                </Button>
+
+                <Button
+                  to="/courses"
+                  variant="primary"
+                  size="sm"
+                  icon={<ArrowRightIcon size={16} className="rtl:-scale-x-100" />}
+                >
+                  Start Learning
+                </Button>
+              </div>
+
+              {/* Responsive menu button (below lg) */}
+              <button
+                type="button"
+                onClick={() => {
+                  setIsOpen((v) => !v);
+                  setSearchOpen(false);
+                }}
                 aria-expanded={isOpen}
                 aria-controls="mobile-menu"
                 aria-label={isOpen ? "Close menu" : "Open menu"}
-                className={`grid size-11 cursor-pointer place-items-center rounded-full transition-all duration-300 active:scale-90 md:hidden ${focusRing} ${
+                className={`grid size-11 cursor-pointer place-items-center rounded-full transition-all duration-300 active:scale-90 lg:hidden ${focusRing} ${
                   isOpen
                     ? "rotate-90 bg-[#0043FE] text-white shadow-[0_8px_18px_-6px_rgba(0,67,254,0.75)]"
                     : "bg-[#E6F0FF] text-[#102A56] hover:bg-[#d8e8ff]"
@@ -235,16 +318,81 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Mobile menu */}
+          {/* Course Search Bar + Trending Filters Panel */}
+          <div
+            id="navbar-search-panel"
+            aria-hidden={!searchOpen}
+            className={`grid transition-all duration-300 ease-out ${
+              searchOpen
+                ? "visible grid-rows-[1fr] opacity-100"
+                : "invisible grid-rows-[0fr] opacity-0"
+            }`}
+          >
+            <div className="overflow-hidden border-t border-[#102A56]/10 bg-[#102A56] text-white">
+              <div className="mx-auto max-w-4xl px-4 py-4 sm:px-8">
+                <form
+                  onSubmit={handleSearchSubmit}
+                  className="flex items-center gap-2.5"
+                >
+                  <div className="relative flex-1">
+                    <Search
+                      size={17}
+                      className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-[#f2d084]"
+                      aria-hidden="true"
+                    />
+                    <input
+                      ref={searchInputRef}
+                      type="search"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      tabIndex={searchOpen ? 0 : -1}
+                      placeholder="Search Nexora courses, tracks, or skills..."
+                      aria-label="Search Nexora courses"
+                      className={`w-full rounded-2xl border border-white/15 bg-white/10 py-2.5 pr-4 pl-11 text-sm font-medium text-white placeholder:text-slate-300/75 focus:border-[#f2d084] focus:bg-white/15 ${focusRing}`}
+                    />
+                  </div>
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="sm"
+                    tabIndex={searchOpen ? 0 : -1}
+                    className="rounded-2xl px-5 py-2.5"
+                  >
+                    Search
+                  </Button>
+                </form>
+
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#f2d084]">
+                    <Sparkles size={12} aria-hidden="true" />
+                    Trending:
+                  </span>
+                  {TRENDING_SEARCHES.map((term) => (
+                    <button
+                      key={term}
+                      type="button"
+                      tabIndex={searchOpen ? 0 : -1}
+                      onClick={() => handleTrendingClick(term)}
+                      className={`rounded-full border border-white/15 bg-white/[0.07] px-3 py-1 text-xs font-semibold text-slate-200 transition hover:border-[#f2d084]/60 hover:bg-[#f2d084]/15 hover:text-[#f2d084] ${focusRing}`}
+                    >
+                      {term}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile & tablet menu (below lg) */}
           <div
             id="mobile-menu"
             aria-hidden={!isOpen}
-            className={`grid transition-all duration-500 md:hidden ${
+            className={`grid transition-all duration-500 lg:hidden ${
               isOpen ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
             }`}
           >
             <div className="overflow-hidden">
-              <ul className="flex flex-col gap-1.5 px-3 pb-3 pt-1">
+              <ul className="flex flex-col gap-1.5 px-3 pt-1 pb-3">
                 {NAV_LINKS.map(({ to, label, end }, i) => (
                   <li
                     key={to}
@@ -270,21 +418,47 @@ export default function Navbar() {
                     </NavLink>
                   </li>
                 ))}
+
+                {/* Log In & Start Learning inside menu on screens below 640px */}
                 <li
-                  className="pt-1"
+                  className="pt-1 sm:hidden"
                   style={isOpen ? { animation: `nx-in .4s ${NAV_LINKS.length * 60}ms both` } : undefined}
                 >
-               <Button
-  to="/courses"
-  variant="primary"
-  size="md"
-  fullWidth
-  tabIndex={isOpen ? 0 : -1}
-  className={`rounded-2xl py-3.5 ${focusRing}`}
-  icon={<ArrowRightIcon size={18} className="rtl:-scale-x-100" />}
->
-  Start Learning
-</Button>
+                  <Button
+                    {...(typeof onLoginClick === "function"
+                      ? {
+                          onClick: () => {
+                            setIsOpen(false);
+                            onLoginClick();
+                          },
+                        }
+                      : { to: "/login" })}
+                    variant="outline"
+                    size="md"
+                    fullWidth
+                    tabIndex={isOpen ? 0 : -1}
+                    icon={<LogIn size={16} aria-hidden="true" />}
+                    className={`rounded-2xl py-3 ${LOGIN_BTN_CLASSES}`}
+                  >
+                    Log In
+                  </Button>
+                </li>
+
+                <li
+                  className="pt-1 sm:hidden"
+                  style={isOpen ? { animation: `nx-in .4s ${(NAV_LINKS.length + 1) * 60}ms both` } : undefined}
+                >
+                  <Button
+                    to="/courses"
+                    variant="primary"
+                    size="md"
+                    fullWidth
+                    tabIndex={isOpen ? 0 : -1}
+                    className={`rounded-2xl py-3.5 ${focusRing}`}
+                    icon={<ArrowRightIcon size={18} className="rtl:-scale-x-100" />}
+                  >
+                    Start Learning
+                  </Button>
                 </li>
               </ul>
             </div>

@@ -1,15 +1,11 @@
-import { Link } from "react-router-dom";
+import Button from "../../common/Button";
 import Reveal from "../../common/Reveal";
 
 export default function FinalCta() {
   return (
     <section
       aria-labelledby="final-cta-heading"
-      className="relative overflow-hidden py-24 md:py-32"
-      style={{
-        background:
-          "radial-gradient(ellipse 90% 90% at 50% 50%, #ffffff 0%, #e6f0ff 30%, #c7d9ff 60%, #a5c0ff 100%)",
-      }}
+      className="relative overflow-hidden py-20 sm:py-24 md:py-32"
     >
       <style>{`
         @keyframes nx-cta-shine {
@@ -50,7 +46,7 @@ export default function FinalCta() {
           {/* eyebrow */}
           <div className="mb-6 flex items-center justify-center gap-3">
             <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#0043FE]" />
-            <span className="text-xs font-black uppercase tracking-widest text-[#0043FE]">
+            <span className="text-xs font-black tracking-widest text-[#0043FE] uppercase">
               Nexora · Start Your Journey
             </span>
             <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#0043FE]" />
@@ -59,7 +55,7 @@ export default function FinalCta() {
           {/* headline */}
           <h2
             id="final-cta-heading"
-            className="text-[clamp(36px,5.5vw,66px)] font-black leading-[1.1] tracking-tight text-[#102A56]"
+            className="text-[clamp(32px,5.5vw,66px)] leading-[1.1] font-black tracking-tight text-[#102A56]"
           >
             Your path to mastery
             <br />
@@ -76,39 +72,58 @@ export default function FinalCta() {
 
           <p className="mx-auto mt-6 max-w-xl text-base leading-[1.95] text-[#102A56]/55 sm:text-lg">
             Browse available courses, pick your track, and start learning with
-            practical content that makes a real difference in your professional future.
+            practical content that makes a real difference in your professional
+            future.
           </p>
 
           {/* buttons */}
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <Link
+            <Button
               to="/courses"
-              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-[#0043FE] px-8 py-4 text-sm font-extrabold text-white shadow-[0_14px_40px_-10px_rgba(0,67,254,0.6)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-10px_rgba(0,67,254,0.75)] sm:text-base"
+              variant="primary"
+              size="lg"
+              className="group relative w-[220px] justify-center overflow-hidden rounded-full px-6 py-4 shadow-[0_14px_40px_-10px_rgba(0,67,254,0.6)] hover:-translate-y-1 hover:shadow-[0_20px_50px_-10px_rgba(0,67,254,0.75)]"
+              icon={
+                <span className="grid size-7 place-items-center rounded-full bg-white/20 text-white transition-transform duration-300 group-hover:translate-x-1">
+                  <svg viewBox="0 0 16 16" fill="none" width="13" height="13">
+                    <path
+                      d="M3 8h10M9 4l4 4-4 4"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+              }
             >
               <span
                 aria-hidden
-                className="absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/20 to-transparent"
                 style={{ animation: "nx-cta-shine 4s ease-in-out infinite" }}
               />
               <span className="relative">Browse Courses</span>
-              <span className="relative grid size-7 place-items-center rounded-full bg-white/20 text-white transition-transform duration-300 group-hover:translate-x-1">
-                <svg viewBox="0 0 16 16" fill="none" width="13" height="13">
-                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2.2"
-                    strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
-            </Link>
+            </Button>
 
-            <Link
+            <Button
               to="/about"
-              className="inline-flex items-center gap-2 rounded-full border-2 border-[#0043FE]/25 bg-white px-8 py-4 text-sm font-bold text-[#0043FE] shadow-[0_4px_16px_rgba(0,67,254,0.1)] transition-all duration-300 hover:border-[#0043FE]/60 hover:bg-[#E6F0FF] hover:-translate-y-1 sm:text-base"
+              variant="outline"
+              size="lg"
+              className="w-[220px] justify-center rounded-full border-2 border-[#0043FE]/25 bg-white px-6 py-4 text-[#0043FE] shadow-[0_4px_16px_rgba(0,67,254,0.1)] hover:-translate-y-1 hover:border-[#0043FE]/60 hover:bg-[#E6F0FF]"
+              icon={
+                <svg viewBox="0 0 16 16" fill="none" width="13" height="13">
+                  <path
+                    d="M3 8h10M9 4l4 4-4 4"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              }
             >
               Learn About Us
-              <svg viewBox="0 0 16 16" fill="none" width="13" height="13">
-                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2"
-                  strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </Link>
+            </Button>
           </div>
 
           {/* trust strip */}
@@ -122,9 +137,14 @@ export default function FinalCta() {
               <div key={t.text} className="flex items-center gap-2">
                 <span
                   className="size-2 rounded-full"
-                  style={{ background: t.dot, boxShadow: `0 0 6px ${t.dot}80` }}
+                  style={{
+                    background: t.dot,
+                    boxShadow: `0 0 6px ${t.dot}80`,
+                  }}
                 />
-                <span className="text-xs font-bold text-[#102A56]/50">{t.text}</span>
+                <span className="text-xs font-bold text-[#102A56]/50">
+                  {t.text}
+                </span>
               </div>
             ))}
           </div>

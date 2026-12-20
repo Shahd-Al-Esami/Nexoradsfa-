@@ -1,10 +1,25 @@
-// src/utils/filterCourses.js
-export function filterCourses(courses, { searchQuery = "", selectedCategory = "All", sortBy = "default" }) {
+// src/components/sections/courses/filterCourses.js
+export function filterCourses(
+  courses,
+  {
+    searchQuery = "",
+    selectedCategory = "All",
+    selectedLevel = "All",
+    onlyFeatured = false,
+    sortBy = "default",
+  }
+) {
   const query = searchQuery.trim().toLowerCase();
 
   const filtered = courses.filter((course) => {
     const matchesCategory =
       selectedCategory === "All" || course.category === selectedCategory;
+
+    const courseLevel = (course.level ?? "").toLowerCase();
+    const matchesLevel =
+      selectedLevel === "All" || courseLevel === selectedLevel.toLowerCase();
+
+    const matchesFeatured = !onlyFeatured || Boolean(course.featured);
 
     const instructorName =
       typeof course.instructor === "string"
@@ -16,17 +31,17 @@ export function filterCourses(courses, { searchQuery = "", selectedCategory = "A
       course.title?.toLowerCase().includes(query) ||
       instructorName.toLowerCase().includes(query);
 
-    return matchesCategory && matchesQuery;
+    return matchesCategory && matchesLevel && matchesFeatured && matchesQuery;
   });
 
   if (sortBy === "default") return filtered;
 
   const sorted = [...filtered];
+
   const sorters = {
-    "price-asc": (a, b) => a.price - b.price,
-    "price-desc": (a, b) => b.price - a.price,
-    "rating-desc": (a, b) => b.rating - a.rating,
-    "rating-asc": (a, b) => a.rating - b.rating,
+    "rating-desc": (a, b) => Number(b.rating ?? 0) - Number(a.rating ?? 0),
+    "price-asc": (a, b) => Number(a.price ?? 0) - Number(b.price ?? 0),
+    "price-desc": (a, b) => Number(b.price ?? 0) - Number(a.price ?? 0),
   };
 
   return sorters[sortBy] ? sorted.sort(sorters[sortBy]) : sorted;

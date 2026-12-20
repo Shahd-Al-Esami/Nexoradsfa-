@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
+import Button from "../../common/Button";
 import { ArrowLeftIcon, GraduationCapIcon } from "../../../icons/index";
 
 const STATS = [
-  { value: "50+",  label: "Training Courses" },
+  { value: "50+", label: "Training Courses" },
   { value: "10K+", label: "Active Learners" },
   { value: "4.8★", label: "Average Rating" },
 ];
@@ -339,11 +340,15 @@ function Scene3D() {
             <div className="nx3d-screen-inner">
               {/* code lines */}
               <div className="nx3d-code">
-                {[...Array(8)].map((_, i) => <div key={i} className="nx3d-line" />)}
+                {[...Array(8)].map((_, i) => (
+                  <div key={i} className="nx3d-line" />
+                ))}
               </div>
               {/* chart */}
               <div className="nx3d-chart">
-                {[...Array(6)].map((_, i) => <div key={i} className="nx3d-bar" />)}
+                {[...Array(6)].map((_, i) => (
+                  <div key={i} className="nx3d-bar" />
+                ))}
               </div>
               {/* glowing cursor */}
               <div className="nx3d-cursor" />
@@ -377,14 +382,19 @@ export default function AboutHero() {
       />
 
       {/* pulsing rings */}
-      <span aria-hidden className="pointer-events-none absolute top-1/2 left-[10%] h-[480px] w-[480px] -translate-y-1/2 rounded-full border border-[#0043FE]/12 animate-nx-pulse-ring" />
-      <span aria-hidden className="pointer-events-none absolute top-1/2 left-[10%] h-[700px] w-[700px] -translate-y-1/2 rounded-full border border-[#0043FE]/07 [animation:nx-pulse-ring_4.2s_ease-in-out_0.6s_infinite]" />
+      <span
+        aria-hidden
+        className="animate-nx-pulse-ring pointer-events-none absolute top-1/2 left-[10%] h-[480px] w-[480px] -translate-y-1/2 rounded-full border border-[#0043FE]/12"
+      />
+      <span
+        aria-hidden
+        className="pointer-events-none absolute top-1/2 left-[10%] h-[700px] w-[700px] -translate-y-1/2 rounded-full border border-[#0043FE]/07 [animation:nx-pulse-ring_4.2s_ease-in-out_0.6s_infinite]"
+      />
 
       <div className="relative mx-auto max-w-6xl">
         <div className="grid items-center gap-12 lg:grid-cols-2">
-
           {/* ── text column ── */}
-          <div className="pb-8 md:pb-16 animate-nx-hero">
+          <div className="animate-nx-hero pb-8 text-center md:pb-16 lg:text-start">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#0043FE]/35 bg-[#0043FE]/10 px-4 py-1.5 text-xs font-bold text-[#93b4ff] sm:text-sm">
               <GraduationCapIcon size={15} />
               Nexora · Digital Learning Platform
@@ -406,38 +416,42 @@ export default function AboutHero() {
               </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-[2] text-white/65 sm:text-lg">
-              Nexora is a digital learning platform built to close the gap between theoretical education and real-world job requirements — with practical content delivered by genuine industry experts.
+            <p className="mx-auto mt-5 max-w-xl text-base leading-[2] text-white/65 sm:text-lg lg:mx-0">
+              Nexora is a digital learning platform built to close the gap
+              between theoretical education and real-world job requirements —
+              with practical content delivered by genuine industry experts.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+              <Button
                 to="/courses"
-                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-[#0043FE] px-7 py-3.5 text-sm font-bold text-white shadow-[0_14px_32px_-10px_rgba(0,67,254,0.75)] transition-all duration-300 hover:-translate-y-0.5 sm:text-base"
+                variant="primary"
+                size="lg"
+                className="w-[220px] group relative overflow-hidden rounded-full shadow-[0_14px_32px_-10px_rgba(0,67,254,0.75)]"
+                icon={
+                  <span className="grid size-6 place-items-center rounded-full bg-white/20 transition-transform duration-300 group-hover:translate-x-1">
+                    <ArrowLeftIcon size={15} />
+                  </span>
+                }
               >
-                <span
-                  aria-hidden
-                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
-                  style={{ animation: "nx-shine 3s ease-in-out infinite" }}
-                />
-                <span className="relative">Explore Courses</span>
-                <span className="relative grid size-6 place-items-center rounded-full bg-white/20 transition-transform duration-300 group-hover:translate-x-1">
-                  <ArrowLeftIcon size={15} />
-                </span>
-              </Link>
+                Explore Courses
+              </Button>
 
-              <a
-                href="#who-we-are"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-6 py-3.5 text-sm font-bold text-white/85 backdrop-blur-sm transition-colors duration-300 hover:border-white/30 hover:bg-white/12 sm:text-base"
+              <Button
+                as={Link}
+                to="/about#who-we-are"
+                variant="outline"
+                size="lg"
+                className="w-[220px] rounded-full border-white/15 bg-white/8 text-white/85 backdrop-blur-sm hover:border-white/30 hover:bg-white/12"
               >
                 Learn About Us
-              </a>
+              </Button>
             </div>
 
             {/* stats */}
-            <div className="mt-10 flex flex-wrap gap-6 border-t border-white/10 pt-8">
+            <div className="mt-10 flex flex-wrap justify-center gap-6 border-t border-white/10 pt-8 lg:justify-start">
               {STATS.map((s) => (
-                <div key={s.label}>
+                <div key={s.label} className="text-center lg:text-start">
                   <p className="text-2xl font-extrabold text-white">{s.value}</p>
                   <p className="mt-0.5 text-xs text-white/50">{s.label}</p>
                 </div>
@@ -445,9 +459,9 @@ export default function AboutHero() {
             </div>
           </div>
 
-          {/* ── 3-D scene column ── */}
+          {/* ── 3-D scene column (hidden at <= 1024px) ── */}
           <div
-            className="animate-nx-hero flex items-center justify-center pb-8 md:pb-16"
+            className="animate-nx-hero hidden items-center justify-center pb-8 md:pb-16 lg:flex"
             style={{ animationDelay: "180ms" }}
           >
             <Scene3D />
@@ -457,17 +471,20 @@ export default function AboutHero() {
 
       {/* wave divider */}
       <div aria-hidden className="pointer-events-none mt-0">
-        <svg viewBox="0 0 1440 56" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full block" preserveAspectRatio="none" style={{ display: "block", marginBottom: -2 }}>
-          <path d="M0 56L1440 56L1440 28C1200 56 960 0 720 28C480 56 240 0 0 28L0 56Z" fill="#F4F6FA" />
+        <svg
+          viewBox="0 0 1440 56"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="block w-full"
+          preserveAspectRatio="none"
+          style={{ display: "block", marginBottom: -2 }}
+        >
+          <path
+            d="M0 56L1440 56L1440 28C1200 56 960 0 720 28C480 56 240 0 0 28L0 56Z"
+            fill="#F4F6FA"
+          />
         </svg>
       </div>
-
-      <style>{`
-        @keyframes nx-shine {
-          0% { transform: translateX(-120%); }
-          60%, 100% { transform: translateX(120%); }
-        }
-      `}</style>
     </section>
   );
 }

@@ -6,6 +6,8 @@ import OurValues from "../components/sections/about/OurValues";
 import WhyNexora from "../components/sections/about/WhyNexora";
 import FinalCta from "../components/sections/about/FinalCta";
 import MetaPage from "../components/SEO/MetaPage";
+import InstructorsCarousel from "../components/sections/about/InstructorsCarousel";
+import CommunitySection from "../components/sections/about/CommunitySection";
 
 export default function About() {
   useEffect(() => {
@@ -27,7 +29,11 @@ export default function About() {
       <WhoWeAre />
       <VisionMission />
       <OurValues />
+
       <WhyNexora />
+      <CommunitySection />
+<InstructorsCarousel />
+
       <FinalCta />
     </div>
   );

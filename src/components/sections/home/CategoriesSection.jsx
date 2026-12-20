@@ -203,28 +203,28 @@ export default function CategoriesSection() {
       className="section border-y border-line bg-white py-20 sm:py-24 lg:py-28"
     >
       <div className="container-page">
+
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+  <div data-reveal className="lg:col-span-5">
+    <PlanetKidVisual />
+  </div>
 
-           <div data-reveal className="lg:col-span-5">
-            <PlanetKidVisual />
-          </div>
-          <div data-reveal className="space-y-5 lg:col-span-7">
-            <SectionTitle
-              title="Explore courses by category"
-              highlight="by category"
-              subtitle="Pick the path that fits your goals and start building skills that matter."
-            />
+  <div data-reveal className="space-y-5 text-center  lg:col-span-7">
+    <SectionTitle
+      title="Explore courses by category"
+      highlight="by category"
+      subtitle="Pick the path that fits your goals and start building skills that matter."
+    />
 
-            <p className="max-w-2xl text-base leading-8 text-muted">
-              Each track inside Nexora is structured around hands-on projects,
-              clear fundamentals, and career-ready outcomes—so whether you are
-              starting from scratch or sharpening a specialty, you always know
-              your next step.
-            </p>
-          </div>
+    <p className="mx-auto max-w-2xl text-center leading-8 text-muted">
+      Each track inside Nexora is structured around hands-on projects,
+      clear fundamentals, and career-ready outcomes—so whether you are
+      starting from scratch or sharpening a specialty, you always know
+      your next step.
+    </p>
+  </div>
+</div>
 
-         
-        </div>
  <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-7">
       {CATEGORIES.map(({ name, Icon, description }) => {
         const count = COURSES.filter(

@@ -198,8 +198,7 @@
   }
 }
 
-
-/* خلفية السما الليلية للبطاقة عند الـ hover */
+/* background sky card  */
 .card-night-sky {
   background-image:
     radial-gradient(circle at 80% 15%, rgba(242, 208, 132, 0.22), transparent 45%),
@@ -207,7 +206,7 @@
     linear-gradient(160deg, #070d1f, #102a56);
 }
 
-/* النجوم المتلألئة */
+/* stars */
 @keyframes card-star-twinkle {
   0%,
   100% {
@@ -229,5 +228,12 @@
   .card-star {
     animation: none;
     opacity: 0.8;
+  }
+}
+
+
+@keyframes nexora-border-spin {
+  to {
+    transform: rotate(360deg);
   }
 }

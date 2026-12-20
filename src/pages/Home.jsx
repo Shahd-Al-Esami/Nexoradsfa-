@@ -7,11 +7,7 @@ import MarqueeStrip from "../components/sections/home/MarqueeStrip";
 import WhyNexora from "../components/sections/home/WhyNexora";
 import MetaPage from "../components/SEO/MetaPage"
 
-/**
- * الصفحة الرئيسية، أقسامها حسب متطلبات المشروع:
- *   1) Hero            2) شريط المهارات (Marquee)   3) الدورات المميزة
- *   4) التصنيفات       5) تعريف بالمنصة ومميزاتها    6) دعوة للعمل (CTA)
- */
+
 export default function Home() {
   
   useEffect(() => {

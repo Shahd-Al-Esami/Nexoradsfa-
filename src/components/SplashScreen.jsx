@@ -19,7 +19,6 @@ export default function SplashScreen({ onDone }) {
     const prevHtmlOverflow = html.style.overflow;
     const prevBodyOverflow = body.style.overflow;
 
-    // تثبيت الصفحة في الأعلى وقفل السكرول طوال فترة السبلاش
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     html.style.overflow = "hidden";
     body.style.overflow = "hidden";

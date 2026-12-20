@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
-import { MailIcon, GraduationCapIcon } from "../../../icons/index";
+import Button from "../../common/Button";
+import { MailIcon } from "../../../icons/index";
 
 /* ─── Envelope SVG Illustration ─── */
 function EnvelopeScene() {
@@ -314,26 +314,22 @@ function EnvelopeScene() {
 
       {/* communication icons */}
       <div className="nxenv-icon nxenv-icon--chat">
-        {/* Chat bubble SVG */}
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M21 15C21 15.5304 20.7893 16.0391 20.4142 16.4142C20.0391 16.7893 19.5304 17 19 17H7L3 21V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V15Z" stroke="#60a5fa" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       </div>
       <div className="nxenv-icon nxenv-icon--phone">
-        {/* Phone SVG */}
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.5a19.79 19.79 0 01-3-8.63A2 2 0 012.03 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke="#60a5fa" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       </div>
       <div className="nxenv-icon nxenv-icon--dot">
-        {/* Mail dot */}
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="12" cy="12" r="4" stroke="#60a5fa" strokeWidth="2"/>
           <path d="M12 8c0-2.21 1.79-4 4-4s4 1.79 4 4v1c0 1.1-.9 2-2 2s-2-.9-2-2V8" stroke="#60a5fa" strokeWidth="2" strokeLinecap="round"/>
         </svg>
       </div>
       <div className="nxenv-icon nxenv-icon--star">
-        {/* Star */}
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" stroke="#f5a623" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="rgba(245,166,35,0.15)"/>
         </svg>
@@ -379,7 +375,7 @@ export default function ContactHero() {
       {/* pulsing rings */}
       <span
         aria-hidden
-        className="pointer-events-none absolute top-1/2 left-[10%] h-[480px] w-[480px] -translate-y-1/2 rounded-full border border-[#0043FE]/12 animate-nx-pulse-ring"
+        className="animate-nx-pulse-ring pointer-events-none absolute top-1/2 left-[10%] h-[480px] w-[480px] -translate-y-1/2 rounded-full border border-[#0043FE]/12"
       />
       <span
         aria-hidden
@@ -389,16 +385,16 @@ export default function ContactHero() {
 
       <div className="relative mx-auto max-w-6xl">
         <div className="grid items-center gap-12 lg:grid-cols-2">
-
           {/* ── text column ── */}
-          <div className="pb-8 md:pb-16 animate-nx-hero">            <span className="inline-flex items-center gap-2 rounded-full border border-[#0043FE]/35 bg-[#0043FE]/10 px-4 py-1.5 text-xs font-bold text-[#93b4ff] sm:text-sm">
+          <div className="animate-nx-hero pb-12 text-center md:pb-16 lg:text-start">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#0043FE]/35 bg-[#0043FE]/10 px-4 py-1.5 text-xs font-bold text-[#93b4ff] sm:text-sm">
               <MailIcon size={15} />
               Nexora · Get in Touch
             </span>
 
             <h1
               id="contact-hero-heading"
-              className="mt-6 text-[clamp(32px,4.8vw,58px)] font-extrabold leading-[1.2] tracking-tight text-white"
+              className="mt-6 text-[clamp(32px,4.8vw,58px)] leading-[1.2] font-extrabold tracking-tight text-white"
             >
               We'd love to{" "}
               <span
@@ -412,35 +408,41 @@ export default function ContactHero() {
               </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-[2] text-white/65 sm:text-lg">
-              Whether you have a question about our courses, need technical support, or want to explore a partnership — our team is ready to help you every step of the way.
+            <p className="mx-auto mt-5 max-w-xl text-base leading-[2] text-white/65 sm:text-lg lg:mx-0">
+              Whether you have a question about our courses, need technical
+              support, or want to explore a partnership — our team is ready to
+              help you every step of the way.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+              <Button
                 href="#contact-form"
-                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-[#0043FE] px-7 py-3.5 text-sm font-bold text-white shadow-[0_14px_32px_-10px_rgba(0,67,254,0.75)] transition-all duration-300 hover:-translate-y-0.5 sm:text-base"
+                variant="primary"
+                size="lg"
+                className="group relative w-[220px] justify-center overflow-hidden rounded-full shadow-[0_14px_32px_-10px_rgba(0,67,254,0.75)]"
               >
                 <span
                   aria-hidden
-                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
                   style={{ animation: "nx-shine 3s ease-in-out infinite" }}
                 />
                 <span className="relative">Send a Message</span>
-              </a>
+              </Button>
 
-              <Link
+              <Button
                 to="/courses"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-6 py-3.5 text-sm font-bold text-white/85 backdrop-blur-sm transition-colors duration-300 hover:border-white/30 hover:bg-white/12 sm:text-base"
+                variant="outline"
+                size="lg"
+                className="w-[220px] justify-center rounded-full border-white/15 bg-white/8 text-white/85 backdrop-blur-sm hover:border-white/30 hover:bg-white/12"
               >
                 Browse Courses
-              </Link>
+              </Button>
             </div>
           </div>
 
-          {/* ── illustration column ── */}
+          {/* ── illustration column (hidden below 1024px) ── */}
           <div
-            className="animate-nx-hero flex items-center justify-center pb-8 md:pb-16"
+            className="animate-nx-hero hidden items-center justify-center pb-8 md:pb-16 lg:flex"
             style={{ animationDelay: "180ms" }}
           >
             <EnvelopeScene />
@@ -454,7 +456,7 @@ export default function ContactHero() {
           viewBox="0 0 1440 56"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="w-full block"
+          className="block w-full"
           preserveAspectRatio="none"
           style={{ display: "block", marginBottom: -2 }}
         >

@@ -81,32 +81,34 @@ export default function CourseDetails() {
         dir="ltr"
         locale="en_US"
       />
+      <CourseHero course={course}  />
 
-      <CourseHero course={course} activeVideo={activeVideo} />
+    <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
 
-      <section className="mx-auto mt-10 max-w-6xl px-6">
-        <div className="grid gap-8 lg:grid-cols-12">
-          <div className="space-y-8 lg:col-span-8">
-            <CourseOverview
-              description={course.description || course.shortDescription}
-              outcomes={course.outcomes}
-            />
-            <CourseCurriculum
-              curriculum={course.curriculum}
-              videos={course.videos}
-              activeVideoId={activeVideo?.id}
-              onSelectVideo={setSelectedVideoId}
-            />
-            <CourseInstructor instructor={course.instructor} />
-          </div>
+  <div className="grid min-w-0 gap-6 sm:gap-8 lg:grid-cols-12 lg:items-start">
+    <div className="min-w-0 space-y-6 sm:space-y-8 lg:col-span-8">
 
-          <CourseEnrollCard
-            course={course}
-            enrolled={enrolled}
-            onEnroll={() => setEnrolled(true)}
-          />
-        </div>
-      </section>
-    </main>
+      <CourseOverview
+        description={course.description || course.shortDescription}
+        outcomes={course.outcomes}
+      />
+
+      <CourseCurriculum
+        curriculum={course.curriculum}
+        videos={course.videos}
+        activeVideoId={activeVideo?.id}
+      />
+
+      <CourseInstructor instructor={course.instructor} />
+    </div>
+
+    <CourseEnrollCard
+      course={course}
+      enrolled={enrolled}
+      onEnroll={() => setEnrolled(true)}
+    />
+  </div>
+</div>
+</main>
   );
 }

@@ -204,7 +204,6 @@ function FutureSpaceInterior() {
         
       </div>
 
-      {/* مدار أوسط يدور بالعكس ويحمل الكوكب الأزرق */}
       <div
         data-orbit-middle
         className="absolute left-1/2 top-1/2 h-[20rem] w-[20rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#f2d084]/25 sm:h-[30rem] sm:w-[30rem] lg:h-[36rem] lg:w-[36rem]"
@@ -217,7 +216,6 @@ function FutureSpaceInterior() {
         </div>
       </div>
 
-      {/* مدار داخلي صغير مع كوكب بنفسجي */}
       <div
         data-orbit-inner
         className="absolute left-1/2 top-1/2 h-[14rem] w-[14rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-indigo-300/15 sm:h-[20rem] sm:w-[20rem]"
@@ -225,7 +223,6 @@ function FutureSpaceInterior() {
         <div className="absolute -right-2.5 top-1/2 size-5 -translate-y-1/2 rounded-full bg-gradient-to-br from-indigo-300 via-indigo-500 to-slate-950 shadow-[0_0_18px_rgba(129,140,248,0.55)] sm:size-6" />
       </div>
 
-      {/* شهب / نيازك عابرة */}
       {SHOOTING_STARS.map((meteor, idx) => (
         <div
           key={idx}
@@ -240,7 +237,6 @@ function FutureSpaceInterior() {
         />
       ))}
 
-      {/* نجوم تلمع وتتحرك بإحساس عبور مستمر */}
       {STARS.map((star, idx) => (
         <span
           key={idx}
@@ -326,7 +322,6 @@ export default function HeroSection() {
 
       const safetyTimer = window.setTimeout(playEntryAnimation, 4500);
 
-      // مدارات دائرية حقيقية 360° للكواكب ورموز التخصصات
       gsap.to("[data-orbit-outer]", {
         rotation: 360,
         duration: 46,
@@ -380,7 +375,6 @@ export default function HeroSection() {
         ease: "sine.inOut",
       });
 
-      // شهب عابرة بشكل دوري
       gsap.utils.toArray("[data-meteor]", scope).forEach((meteor) => {
         const delay = parseFloat(meteor.dataset.delay || 2);
         gsap
@@ -393,7 +387,6 @@ export default function HeroSection() {
           .to(meteor, { opacity: 0, duration: 0.25 }, "-=0.25");
       });
 
-      // حركة ولمعان النجوم المستمر
       gsap.utils.toArray("[data-star]", scope).forEach((star, i) => {
         const dx = parseFloat(star.dataset.driftX || 0);
         const dy = parseFloat(star.dataset.driftY || 0);
@@ -420,7 +413,6 @@ export default function HeroSection() {
       };
     });
 
-    // بارالاكس ناعم عند تحريك الماوس لتعزيز عمق الدخول نحو الفضاء
     mm.add("(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)", () => {
       const spaceEl = scope.querySelector("[data-portal-depth]");
       if (!spaceEl) return;
@@ -454,11 +446,9 @@ export default function HeroSection() {
       className="relative isolate flex min-h-[44rem] w-full items-center justify-center overflow-hidden bg-[#04070e] lg:min-h-[52rem]"
     >
       <div className="relative flex min-h-[44rem] w-full items-center justify-center overflow-hidden bg-[#060a14] lg:min-h-[52rem]">
-        {/* فضاء المستقبل (نجوم + شهب + كواكب + رموز البرمجة والتصميم والتسويق على المدار الخارجي) */}
         <FutureSpaceInterior />
 
-        {/* المحتوى الرئيسي الذي يظهر بالتسلسل بعد انتهاء السبلاش */}
-        <div className="relative z-10 flex max-w-3xl flex-col items-center px-6 py-16 text-center sm:px-12">
+]        <div className="relative z-10 flex max-w-3xl flex-col items-center px-6 py-16 text-center sm:px-12">
           <span
             data-hero-reveal
             className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-bold tracking-wide text-[#f2d084] backdrop-blur-md sm:text-sm"

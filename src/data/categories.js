@@ -1,6 +1,5 @@
 import { CodeIcon, MegaphoneIcon, PaletteIcon } from "../icons/index";
 
-/** تصنيفات الدورات (نفس الأسماء المستخدمة في courses.js) */
 export const CATEGORIES = [
   {
     name: "Programming",

@@ -50,7 +50,7 @@ const PROMO_ITEMS = [
   { id: "certs", label: "Certified Certificates", icon: "cert" },
   { id: "courses", label: "High-Quality Courses", icon: "quality" },
   { id: "flex", label: "Flexible Learning", icon: "flex" },
-  { id: "community", label: "Supportive Learning Community", icon: "community" },
+  { id: "community", label: "Supportive Community", icon: "community" },
 ];
 
 function CertificateBrandLogo({ issuer, logo }) {
@@ -58,14 +58,14 @@ function CertificateBrandLogo({ issuer, logo }) {
 
   if (failed || !logo) {
     return (
-      <span className="grid size-8 shrink-0 place-items-center rounded-full border border-[#f2d084]/40 bg-white/10 text-xs font-extrabold text-[#f2d084]">
+      <span className="grid size-7 shrink-0 place-items-center rounded-full border border-[#f2d084]/40 bg-white/10 text-[10px] font-extrabold text-[#f2d084] sm:size-8 sm:text-xs">
         {issuer.slice(0, 2).toUpperCase()}
       </span>
     );
   }
 
   return (
-    <span className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full border border-white/20 bg-white p-1.5">
+    <span className="grid size-7 shrink-0 place-items-center overflow-hidden rounded-full border border-white/20 bg-white p-1 sm:size-8 sm:p-1.5">
       <img
         src={logo}
         alt={`${issuer} logo`}
@@ -128,13 +128,13 @@ export default function MarqueeStrip() {
       if (!track || !half) return;
 
       let certsTween;
+      let rafId = 0;
 
       const buildTween = () => {
         certsTween?.kill();
         const halfWidth = half.getBoundingClientRect().width;
         if (!halfWidth) return;
 
-        // حركة متصلة بالبكسل من -halfWidth إلى 0 بدون قفزة
         certsTween = gsap.fromTo(
           track,
           { x: -halfWidth },
@@ -149,23 +149,26 @@ export default function MarqueeStrip() {
 
       buildTween();
 
-const shimmerTween = shimmerRef.current
-  ? gsap.timeline({ repeat: -1, repeatDelay: 2.5 })
-      .fromTo(
-        shimmerRef.current,
-        { xPercent: -180, opacity: 0 },
-        { xPercent: 40, opacity: 0.85, duration: 1.1, ease: "sine.in" }
-      )
-      .to(shimmerRef.current, {
-        xPercent: 280,
-        opacity: 0,
-        duration: 1.2,
-        ease: "sine.out",
-      })
-  : null;
-      
+      const shimmerTween = shimmerRef.current
+        ? gsap
+            .timeline({ repeat: -1, repeatDelay: 2.5 })
+            .fromTo(
+              shimmerRef.current,
+              { xPercent: -180, opacity: 0 },
+              { xPercent: 40, opacity: 0.85, duration: 1.1, ease: "sine.in" }
+            )
+            .to(shimmerRef.current, {
+              xPercent: 280,
+              opacity: 0,
+              duration: 1.2,
+              ease: "sine.out",
+            })
+        : null;
 
-      const resizeObserver = new ResizeObserver(buildTween);
+      const resizeObserver = new ResizeObserver(() => {
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(buildTween);
+      });
       resizeObserver.observe(half);
 
       const el = root.current;
@@ -186,13 +189,14 @@ const shimmerTween = shimmerRef.current
         });
       };
 
-      el?.addEventListener("mouseenter", slowDown);
-      el?.addEventListener("mouseleave", speedUp);
+      el?.addEventListener("pointerenter", slowDown);
+      el?.addEventListener("pointerleave", speedUp);
 
       return () => {
+        cancelAnimationFrame(rafId);
         resizeObserver.disconnect();
-        el?.removeEventListener("mouseenter", slowDown);
-        el?.removeEventListener("mouseleave", speedUp);
+        el?.removeEventListener("pointerenter", slowDown);
+        el?.removeEventListener("pointerleave", speedUp);
         certsTween?.kill();
         shimmerTween?.kill();
       };
@@ -202,26 +206,36 @@ const shimmerTween = shimmerRef.current
   }, []);
 
   return (
-    <div ref={root} className="flex w-full flex-col gap-4 overflow-x-clip py-6" aria-hidden="true">
-      {/* 1) شريط المزايا الثابت */}
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3.5 lg:grid-cols-4">
-          {PROMO_ITEMS.map((item) => (
+    <div ref={root} className="flex w-full flex-col gap-2 overflow-x-clip py-4 sm:py-6">
+      {/* الشريط الأول: شبكة متجاوبة على الموبايل وصف موحد على الديسكتوب */}
+   {/* الشريط الأول: سطرين تحت 700px بدون التفاف نص، وصف واحد متمركز من 700px وطالع */}
+      <div className="w-full border-y border-[#f2d084]/25 bg-[#102A56]/95">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 justify-items-center gap-x-4 gap-y-2.5 px-3 py-3 text-xs font-semibold text-slate-200 min-[700px]:flex min-[700px]:flex-nowrap min-[700px]:items-center min-[700px]:justify-center min-[700px]:gap-x-5 min-[700px]:text-sm lg:justify-between lg:gap-4 lg:px-8">
+          {PROMO_ITEMS.map((item, idx) => (
             <div
               key={item.id}
-              className="flex min-h-12 items-center justify-center gap-2.5 rounded-2xl border border-[#f2d084]/35 bg-gradient-to-r from-[#102A56] via-[#17366b] to-[#102A56] px-4 py-2.5 text-center text-xs font-bold text-slate-100 shadow-[0_10px_28px_-14px_rgba(16,42,86,0.7)] transition-colors duration-300 hover:border-[#f2d084] hover:text-[#f2d084] sm:text-sm"
+              className="flex items-center justify-center lg:flex-1"
             >
-              <PromoIcon type={item.icon} />
-              <span className="leading-snug">{item.label}</span>
+              <div className="flex items-center gap-2 whitespace-nowrap sm:gap-2.5">
+                <PromoIcon type={item.icon} />
+                <span>{item.label}</span>
+              </div>
+              {idx < PROMO_ITEMS.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className="ml-auto hidden size-1.5 shrink-0 rotate-45 bg-[#f2d084]/55 lg:inline-block"
+                />
+              )}
             </div>
           ))}
         </div>
       </div>
 
-      {/* 2) شريط الشهادات المتواصل مع لمعة ذهبية */}
+      {/* الشريط الثاني: شريط الشهادات المتحرك */}
       <div
         dir="ltr"
-        className="relative w-full overflow-hidden border-y border-[#f2d084]/35 bg-gradient-to-r from-[#070d1f] via-[#102A56] to-[#070d1f] py-4 shadow-[0_14px_40px_-14px_rgba(217,171,90,0.28)]"
+        aria-hidden="true"
+        className="relative w-full overflow-hidden border-y border-[#f2d084]/35 bg-gradient-to-r from-[#070d1f] via-[#102A56] to-[#070d1f] py-3 shadow-[0_14px_40px_-14px_rgba(217,171,90,0.28)] sm:py-4"
       >
         <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#f2d084]/85 to-transparent" />
         <span className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#f2d084]/35 to-transparent" />
@@ -229,7 +243,7 @@ const shimmerTween = shimmerRef.current
         {/* شعاع اللمعة الذهبية */}
         <div
           ref={shimmerRef}
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-[#fde6a8]/50 to-transparent blur-md will-change-transform"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-[#fde6a8]/45 to-transparent blur-sm will-change-transform sm:blur-md"
         />
 
         <div
@@ -244,19 +258,19 @@ const shimmerTween = shimmerRef.current
             >
               {HALF_CERTIFICATES.map((cert, idx) => (
                 <div key={`${copy}-${cert.key}`} className="flex shrink-0 items-center">
-                  <span className="inline-flex h-12 shrink-0 items-center gap-3 whitespace-nowrap rounded-full border border-white/12 bg-white/[0.06] px-4 transition-colors duration-300 hover:border-[#f2d084]/60 hover:bg-white/10 sm:px-5">
+                  <span className="inline-flex h-10 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full border border-white/12 bg-white/[0.06] px-3.5 transition-colors duration-300 hover:border-[#f2d084]/60 hover:bg-white/10 sm:h-12 sm:gap-3 sm:px-5">
                     <CertificateBrandLogo issuer={cert.issuer} logo={cert.logo} />
                     <span className="flex flex-col leading-tight">
-                      <span className="text-xs font-bold text-white sm:text-sm">
+                      <span className="text-[11px] font-bold text-white sm:text-sm">
                         {cert.title}
                       </span>
-                      <span className="text-[10px] font-medium text-sky-200/80 sm:text-[11px]">
+                      <span className="text-[9px] font-medium text-sky-200/80 sm:text-[11px]">
                         {cert.issuer}
                       </span>
                     </span>
                   </span>
                   <span
-                    className={`mx-4 size-2 shrink-0 rotate-45 sm:mx-5 ${
+                    className={`mx-2.5 size-1.5 shrink-0 rotate-45 sm:mx-5 sm:size-2 ${
                       idx % 3 === 0 ? "bg-[#f2d084]/85" : "bg-[#0043FE]/70"
                     }`}
                   />
